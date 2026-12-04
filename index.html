@@ -2902,7 +2902,7 @@
         /* ── posts: bordered plates instead of cards ── */
         [data-theme="paper"] .posts-row {
             display: grid;
-            grid-template-columns: repeat(2,minmax(0,1fr));
+            grid-template-columns: repeat(3,minmax(0,1fr));
             gap: 0;
             border: 0;
             border-top: 1px solid var(--text-primary);
@@ -2915,7 +2915,8 @@
             border-bottom: 1px solid var(--border);
             background: transparent;
         }
-        [data-theme="paper"] .post-card:nth-child(2n) { border-right: 0; }
+        [data-theme="paper"] .post-card:nth-child(3n),
+        [data-theme="paper"] .post-card:last-child { border-right: 0; }
         [data-theme="paper"] .post-card:hover { background: transparent; }
         [data-theme="paper"] .post-thumb {
             border: 1px solid var(--border);
@@ -3139,6 +3140,12 @@
         [data-theme="paper"] #cookie-decline { border-color: var(--border-strong); }
 
         /* ── Paper responsive ── */
+        @media (max-width: 1099px) {
+            /* Only four posts render below 1100px — pair them instead of 3-up. */
+            [data-theme="paper"] .posts-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            [data-theme="paper"] .post-card:nth-child(3n) { border-right: 1px solid var(--border); }
+            [data-theme="paper"] .post-card:nth-child(2n) { border-right: 0; }
+        }
         @media (max-width: 980px) {
             [data-theme="paper"] .nav-controls { margin-left: 0; }
             [data-theme="paper"] .nav-links a { padding: 0 10px; }
