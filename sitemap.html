@@ -9,7 +9,7 @@
     (function () {
         try {
             var t = ['light', 'dark', 'tide', 'paper'];
-            var i = parseInt(localStorage.getItem('ts-theme'), 10);
+            var i = parseInt(localStorage.getItem('ts-theme-v2'), 10);
             if (!(i >= 0 && i < t.length)) {
                 /* Paper is the default. It follows the OS light/dark preference
                    on its own (see the prefers-color-scheme block below). */

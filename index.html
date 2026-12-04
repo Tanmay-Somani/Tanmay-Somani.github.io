@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tanmay Somani — Data Science Portfolio</title>
-    <!-- Apply saved theme BEFORE first paint to avoid a light-mode flash for dark-theme users -->
+    <!-- Apply saved theme BEFORE first paint to avoid a light-mode flash for dark-theme users.
+         Paper is the site default; only an explicit choice from the toggle is restored. -->
     <script>
     (function () {
         try {
             var t = ['light', 'dark', 'tide', 'paper'];
-            var i = parseInt(localStorage.getItem('ts-theme'), 10);
+            var i = parseInt(localStorage.getItem('ts-theme-v2'), 10);
             if (!(i >= 0 && i < t.length)) {
                 /* Paper is the default. It follows the OS light/dark preference
                    on its own (see the prefers-color-scheme block below). */
@@ -3244,7 +3245,7 @@
                 <span class="live-badge" id="live-badge" hidden data-tip="Visitors on the site right now (approximate)" data-tip-down role="status" aria-label="Live visitors">
                     <span class="live-dot" aria-hidden="true"></span><span id="live-count">&ndash;</span>
                 </span>
-                <button class="icon-btn" id="theme-toggle" data-tip="Cycle colour theme: light → dark → tide → paper" data-tip-down aria-label="Cycle colour theme" aria-live="polite">
+                <button class="icon-btn" id="theme-toggle" aria-label="Cycle colour theme" aria-live="polite">
                     <i class="fas fa-sun" id="theme-icon" aria-hidden="true"></i>
                     <span id="theme-label">Light</span>
                 </button>
@@ -4821,7 +4822,6 @@ function applyTheme(i) {
     document.documentElement.dataset.theme = t.key;
     document.getElementById('theme-label').textContent = t.label;
     document.getElementById('theme-icon').className = `fas ${t.icon}`;
-    localStorage.setItem('ts-theme', i);
     window.dispatchEvent(new CustomEvent('themechange', { detail: t.key }));
 }
 function initTheme() {
@@ -4834,6 +4834,9 @@ function initTheme() {
 document.getElementById('theme-toggle').addEventListener('click', () => {
     themeIdx = (themeIdx + 1) % THEMES.length;
     applyTheme(themeIdx);
+    // Only an explicit choice is persisted, so the Paper default keeps
+    // applying to visitors who have never touched the toggle.
+    try { localStorage.setItem('ts-theme-v2', themeIdx); } catch (e) {}
     track('theme_change', { theme: THEMES[themeIdx].key });
 });
 
