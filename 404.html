@@ -8,10 +8,12 @@
     <script>
     (function () {
         try {
-            var t = ['light', 'dark', 'tide'];
+            var t = ['light', 'dark', 'tide', 'paper'];
             var i = parseInt(localStorage.getItem('ts-theme'), 10);
             if (!(i >= 0 && i < t.length)) {
-                i = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 1 : 0;
+                /* Paper is the default. It follows the OS light/dark preference
+                   on its own (see the prefers-color-scheme block below). */
+                i = 3;
             }
             document.documentElement.dataset.theme = t[i];
         } catch (e) {}
@@ -20,6 +22,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Page not found. Head back to Tanmay Somani's portfolio.">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#06081A" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="assets/images/favicon.ico" sizes="48x48">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -103,6 +107,60 @@
             --copper:  #c9804e;
             --aqua-hi: #6ad9e8;
             --scanline:   rgba(53,196,215,.04);
+        }
+
+        /* ── Paper: editorial paper/ink theme; follows OS light/dark ── */
+        [data-theme="paper"] {
+            color-scheme: light;
+            --bg-primary:    #F5F6F8;
+            --bg-secondary:  #ECEEF2;
+            --bg-card:       #F5F6F8;
+            --bg-nav:        rgba(245,246,248,0.86);
+            --text-primary:  #0B0F24;
+            --text-secondary:#545A72;
+            --text-muted:    #737A93;
+            --text-on-accent:#F5F6F8;
+            --accent:        #0E6E7A;
+            --accent-hover:  #0A5A64;
+            --accent-soft:   rgba(14,110,122,0.08);
+            --accent-glow:   rgba(14,110,122,0.16);
+            --border:        rgba(11,15,36,0.12);
+            --border-strong: rgba(11,15,36,0.24);
+            --shadow-sm:     0 1px 2px rgba(11,15,36,0.05);
+            --shadow-md:     0 4px 16px rgba(11,15,36,0.08);
+            --shadow-lg:     0 18px 48px rgba(11,15,36,0.12);
+            --tag-bg:        transparent;
+            --tag-text:      #0E6E7A;
+            --grid-line:     transparent;
+            --scanline:      rgba(0,0,0,0);
+            --radius:        0px;
+            --rule:          rgba(11,15,36,0.18);
+            --iris: linear-gradient(100deg,#5FB8DA 0%,#7CCFAE 20%,#C9C266 38%,#E59A74 54%,#D86C9B 70%,#8C70E4 86%,#5FB8DA 100%);
+        }
+        @media (prefers-color-scheme: dark) {
+            [data-theme="paper"] {
+                color-scheme: dark;
+                --bg-primary:    #06081A;
+                --bg-secondary:  #0B0E26;
+                --bg-card:       #06081A;
+                --bg-nav:        rgba(6,8,26,0.86);
+                --text-primary:  #EEF0F7;
+                --text-secondary:#A6ACC6;
+                --text-muted:    #8088A8;
+                --text-on-accent:#06081A;
+                --accent:        #7FE0DC;
+                --accent-hover:  #A7EEE9;
+                --accent-soft:   rgba(127,224,220,0.08);
+                --accent-glow:   rgba(127,224,220,0.18);
+                --border:        rgba(238,240,247,0.10);
+                --border-strong: rgba(238,240,247,0.22);
+                --shadow-sm:     0 1px 3px rgba(0,0,0,0.40);
+                --shadow-md:     0 4px 20px rgba(0,0,0,0.55);
+                --shadow-lg:     0 16px 56px rgba(0,0,0,0.65);
+                --tag-text:      #7FE0DC;
+                --rule:          rgba(238,240,247,0.18);
+                --iris: linear-gradient(100deg,#7FD6F5 0%,#9BEFCB 20%,#EDE38A 38%,#FFB792 54%,#FF8CBE 70%,#B49BFF 86%,#7FD6F5 100%);
+            }
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -229,6 +287,64 @@
             font-family: 'JetBrains Mono', monospace;
             text-transform: uppercase;
             letter-spacing: 0.08em;
+        }
+
+        /* ── Paper: editorial treatment for the 404 ── */
+        [data-theme="paper"] body {
+            background-image:
+                radial-gradient(60% 60% at 18% 18%, rgba(216,108,155,0.10), rgba(0,0,0,0) 70%),
+                radial-gradient(55% 55% at 82% 26%, rgba(95,184,218,0.12), rgba(0,0,0,0) 70%),
+                radial-gradient(70% 60% at 60% 92%, rgba(124,207,174,0.10), rgba(0,0,0,0) 72%);
+        }
+        [data-theme="paper"] .nf-kicker {
+            color: var(--text-muted);
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid var(--border-strong);
+            display: inline-block;
+        }
+        [data-theme="paper"] .nf-code {
+            color: var(--text-primary);
+        }
+        [data-theme="paper"] .nf-code .zero {
+            background: var(--iris);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="paper"] .nf-message {
+            color: var(--text-secondary);
+            max-width: 44ch;
+        }
+        [data-theme="paper"] .btn-solid,
+        [data-theme="paper"] .btn-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        [data-theme="paper"] .btn-solid {
+            background: var(--accent);
+            color: var(--text-on-accent);
+            border-color: var(--accent);
+        }
+        [data-theme="paper"] .btn-solid:hover {
+            background: var(--accent-hover);
+            box-shadow: none;
+        }
+        [data-theme="paper"] .btn-line {
+            background: transparent;
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+        [data-theme="paper"] .btn-line:hover {
+            background: transparent;
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: none;
         }
 
         @media (prefers-reduced-motion: reduce) {
