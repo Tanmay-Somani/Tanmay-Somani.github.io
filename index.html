@@ -1974,16 +1974,71 @@
         .posts-loading { color: var(--text-muted); text-align: center; padding: 3rem; font-size: 0.88rem; grid-column: 1/-1; }
 
         /* ============================================================
-           CONTACT — "Fill in the sentence"
+           CONTACT - "Fill in the sentence"
+           Bright poppy contact surface tuned to each site theme
            ============================================================ */
         .cfill {
-            background: #FF9900;
-            color: #111111;
+            /* default: light theme - poppy teal */
+            --cfill-bg:          #2FD6BE;
+            --cfill-ink:         #0B0F1A;
+            --cfill-underline:   rgba(11,15,26,0.52);
+            --cfill-placeholder: rgba(11,15,26,0.40);
+            --cfill-menu-bg:     #F7FFFD;
+            --cfill-menu-hover:  #2F7DF6;
+            --cfill-btn-bg:      #0B0F1A;
+            --cfill-btn-ink:     #F7FFFD;
+            --cfill-error:       #7A0016;
+            --cfill-success:     #0D3B2E;
+            background: var(--cfill-bg);
+            color: var(--cfill-ink);
             padding: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 5vw, 5.5rem);
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             position: relative;
             overflow: visible;
+            transition: background-color 0.3s;
         }
+        [data-theme="dark"] .cfill {
+            /* electric cyan, bright against the deep navy */
+            --cfill-bg:          #34DCF5;
+            --cfill-ink:         #0A0F1E;
+            --cfill-underline:   rgba(10,15,30,0.52);
+            --cfill-placeholder: rgba(10,15,30,0.40);
+            --cfill-menu-bg:     #F2FDFF;
+            --cfill-btn-bg:      #0A0F1E;
+            --cfill-btn-ink:     #EEF8FF;
+        }
+        [data-theme="tide"] .cfill {
+            /* poppy copper, warm counterpart to the aqua/copper instrument palette */
+            --cfill-bg:          #F2A46E;
+            --cfill-ink:         #04161C;
+            --cfill-underline:   rgba(4,22,28,0.52);
+            --cfill-placeholder: rgba(4,22,28,0.40);
+            --cfill-menu-bg:     #FFF9F2;
+            --cfill-btn-bg:      #04161C;
+            --cfill-btn-ink:     #FFF4E8;
+        }
+        [data-theme="paper"] .cfill {
+            /* poppy coral drawn from the paper theme's iris palette */
+            --cfill-bg:          #F4A578;
+            --cfill-ink:         #0B0F24;
+            --cfill-underline:   rgba(11,15,36,0.52);
+            --cfill-placeholder: rgba(11,15,36,0.40);
+            --cfill-menu-bg:     #FFF9F4;
+            --cfill-btn-bg:      #0B0F24;
+            --cfill-btn-ink:     #FFF7F1;
+        }
+        @media (prefers-color-scheme: dark) {
+            [data-theme="paper"] .cfill {
+                --cfill-bg:          #FFB792;
+                --cfill-ink:         #06081A;
+                --cfill-underline:   rgba(6,8,26,0.52);
+                --cfill-placeholder: rgba(6,8,26,0.40);
+                --cfill-menu-bg:     #FFF6EE;
+                --cfill-btn-bg:      #06081A;
+                --cfill-btn-ink:     #FFF8F2;
+            }
+        }
+
         .cfill-inner {
             max-width: 1280px;
             margin: 0 auto;
@@ -1994,7 +2049,7 @@
             font-weight: 700;
             letter-spacing: -0.045em;
             margin: 0 0 clamp(2.5rem, 5vw, 4.5rem);
-            color: #111111;
+            color: var(--cfill-ink);
             max-width: 980px;
         }
         .cfill-body {
@@ -2007,24 +2062,25 @@
             font-size: 0.95rem;
             font-weight: 500;
             margin: 0 0 0.6rem;
-            color: #1a1a1a;
+            color: var(--cfill-ink);
         }
-        .cfill-email-link {
+        .cfill .cfill-email-link {
             font-size: 0.95rem;
-            color: #111111;
+            color: var(--cfill-ink);
             text-decoration: underline;
             text-underline-offset: 4px;
             text-decoration-thickness: 1px;
             word-break: break-word;
             transition: opacity 0.2s;
         }
-        .cfill-email-link:hover { opacity: 0.7; }
-        .cfill-email-link:focus-visible,
-        .cfill-input:focus-visible,
-        .cfill-select-trigger:focus-visible,
-        .cfill-submit:focus-visible,
-        .cfill-checkbox input:focus-visible + .cfill-checkbox-box {
-            outline: 2px solid #111111;
+        .cfill .cfill-email-link:hover { color: var(--cfill-ink); opacity: 0.65; }
+        .cfill .cfill-email-link:focus-visible,
+        .cfill .cfill-input:focus-visible,
+        .cfill .cfill-select-trigger:focus-visible,
+        .cfill .cfill-submit:focus-visible,
+        .cfill .cfill-checkbox input:focus-visible + .cfill-checkbox-box,
+        .cfill .cfill-option:focus-visible {
+            outline: 2px solid var(--cfill-ink);
             outline-offset: 3px;
         }
 
@@ -2033,11 +2089,11 @@
             line-height: 1.55;
             font-weight: 400;
             letter-spacing: -0.015em;
-            color: #111111;
+            color: var(--cfill-ink);
             margin: 0;
         }
 
-        /* inline growing input */
+        /* inline growing input - underline matches typed / placeholder text exactly */
         .cfill-field {
             display: inline-block;
             position: relative;
@@ -2047,40 +2103,42 @@
             display: inline-grid;
             vertical-align: baseline;
             position: relative;
-            min-width: 6ch;
+            min-width: 1ch;
+            max-width: 100%;
         }
         .cfill-grow::after {
-            content: attr(data-value) ' ';
+            content: attr(data-value);
             visibility: hidden;
             white-space: pre;
             font: inherit;
             letter-spacing: inherit;
-            padding: 0 0.1em;
-            border-bottom: 2px solid transparent;
+            padding: 0 0.06em;
             grid-area: 1 / 1;
-            min-width: inherit;
         }
         .cfill-input {
-            grid-area: 1 / 1;
+            position: absolute;
+            left: 0;
+            top: 0;
             width: 100%;
-            min-width: inherit;
+            height: 100%;
+            min-width: 0;
             font: inherit;
             letter-spacing: inherit;
-            color: #111111;
+            color: var(--cfill-ink);
             background: transparent;
             border: none;
-            border-bottom: 2px solid rgba(17,17,17,0.55);
-            padding: 0 0.1em 0.05em;
+            border-bottom: 2px solid var(--cfill-underline);
+            padding: 0 0.06em 0.04em;
             margin: 0;
             outline: none;
             border-radius: 0;
             -webkit-appearance: none;
             appearance: none;
         }
-        .cfill-input::placeholder { color: rgba(17,17,17,0.35); }
-        .cfill-input:hover { border-bottom-color: #111111; }
-        .cfill-input:focus { border-bottom-color: #111111; }
-        .cfill-input.cfill-invalid { border-bottom-color: #b00020; }
+        .cfill-input::placeholder { color: var(--cfill-placeholder); }
+        .cfill-input:hover,
+        .cfill-input:focus { border-bottom-color: var(--cfill-ink); }
+        .cfill-input.cfill-invalid { border-bottom-color: var(--cfill-error); }
 
         /* field error (inline, below field) */
         .cfill-field-error {
@@ -2090,12 +2148,10 @@
             top: calc(100% + 0.35em);
             font-size: 0.72rem;
             line-height: 1.3;
-            color: #7a0016;
+            color: var(--cfill-error);
             font-weight: 500;
             letter-spacing: 0;
-            white-space: nowrap;
             max-width: 28ch;
-            white-space: normal;
         }
         .cfill-field-error:empty { display: none; }
 
@@ -2107,30 +2163,30 @@
         }
         .cfill-select-trigger {
             font: inherit;
-            color: #111111;
+            color: var(--cfill-ink);
             background: transparent;
             border: none;
-            border-bottom: 2px solid rgba(17,17,17,0.55);
-            padding: 0 0.15em 0.05em;
+            border-bottom: 2px solid var(--cfill-underline);
+            padding: 0 0.1em 0.04em;
             margin: 0;
             cursor: pointer;
             display: inline-flex;
             align-items: baseline;
-            gap: 0.25em;
+            gap: 0.2em;
             border-radius: 0;
             -webkit-appearance: none;
             appearance: none;
             white-space: nowrap;
         }
-        .cfill-select-trigger:hover { border-bottom-color: #111111; }
-        .cfill-select-trigger:focus { border-bottom-color: #111111; }
+        .cfill-select-trigger:hover,
+        .cfill-select-trigger:focus { border-bottom-color: var(--cfill-ink); }
         .cfill-select-caret {
             font-size: 0.55em;
             line-height: 1;
             transform: translateY(-0.1em);
             display: inline-block;
             transition: transform 0.2s;
-            margin-left: 0.1em;
+            margin-left: 0.05em;
         }
         .cfill-select.is-open .cfill-select-caret { transform: translateY(-0.1em) rotate(180deg); }
 
@@ -2141,18 +2197,15 @@
             min-width: 100%;
             width: max-content;
             max-width: min(22rem, 86vw);
-            background: #FFF8F0;
+            background: var(--cfill-menu-bg);
             color: #111111;
             border-radius: 14px;
             padding: 0.4rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06);
-            list-style: none;
-            margin: 0;
             z-index: 30;
             display: none;
         }
         .cfill-select.is-open .cfill-select-menu { display: block; }
-        .cfill-select-menu li { margin: 0; padding: 0; }
         .cfill-option {
             width: 100%;
             text-align: left;
@@ -2170,12 +2223,8 @@
         }
         .cfill-option:hover,
         .cfill-option.is-active {
-            background: #2F7DF6;
+            background: var(--cfill-menu-hover);
             color: #ffffff;
-        }
-        .cfill-option:focus-visible {
-            outline: 2px solid #111111;
-            outline-offset: 2px;
         }
         .cfill-option-check {
             position: absolute;
@@ -2199,9 +2248,9 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             font-size: 1rem;
             font-weight: 600;
-            color: #F2F2F2;
-            background: #111111;
-            border: 2px solid #111111;
+            color: var(--cfill-btn-ink);
+            background: var(--cfill-btn-bg);
+            border: 2px solid var(--cfill-btn-bg);
             padding: 1rem 2.2rem;
             border-radius: 999px;
             cursor: pointer;
@@ -2210,7 +2259,7 @@
         }
         .cfill-submit:hover {
             background: transparent;
-            color: #111111;
+            color: var(--cfill-ink);
         }
         .cfill-submit:active { transform: translateY(1px); }
         .cfill-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
@@ -2220,7 +2269,7 @@
             align-items: center;
             gap: 0.75rem;
             font-size: 0.95rem;
-            color: #1a1a1a;
+            color: var(--cfill-ink);
             cursor: pointer;
             position: relative;
         }
@@ -2234,7 +2283,7 @@
         .cfill-checkbox-box {
             width: 20px;
             height: 20px;
-            border: 2px solid #111111;
+            border: 2px solid var(--cfill-ink);
             border-radius: 4px;
             background: transparent;
             display: inline-flex;
@@ -2247,13 +2296,13 @@
             content: "";
             width: 10px;
             height: 6px;
-            border-left: 2px solid #FF9900;
-            border-bottom: 2px solid #FF9900;
+            border-left: 2px solid var(--cfill-bg);
+            border-bottom: 2px solid var(--cfill-bg);
             transform: rotate(-45deg) scale(0);
             margin-top: -2px;
             transition: transform 0.12s ease;
         }
-        .cfill-checkbox input:checked + .cfill-checkbox-box { background: #111111; }
+        .cfill-checkbox input:checked + .cfill-checkbox-box { background: var(--cfill-ink); }
         .cfill-checkbox input:checked + .cfill-checkbox-box::after { transform: rotate(-45deg) scale(1); }
 
         .cfill-status {
@@ -2261,11 +2310,11 @@
             font-size: 0.95rem;
             line-height: 1.5;
             min-height: 1.5em;
-            color: #111111;
+            color: var(--cfill-ink);
             font-weight: 500;
         }
-        .cfill-status.is-error { color: #7a0016; }
-        .cfill-status.is-success { color: #113d18; }
+        .cfill-status.is-error { color: var(--cfill-error); }
+        .cfill-status.is-success { color: var(--cfill-success); }
 
         .cfill-honeypot {
             position: absolute !important;
@@ -2285,13 +2334,9 @@
             .cfill { padding: 3rem 1.25rem; }
             .cfill-heading { font-size: clamp(2.4rem, 11vw, 4rem); margin-bottom: 2rem; }
             .cfill-sentence { font-size: 1.35rem; line-height: 1.75; }
-            .cfill-grow { min-width: 8ch; max-width: 100%; }
-            .cfill-grow[data-field="name"] { min-width: 10ch; width: min(14ch, 100%); }
-            .cfill-grow[data-field="email"] { min-width: 14ch; width: min(100%, 22ch); }
-            .cfill-grow[data-field="phone"] { min-width: 10ch; width: min(14ch, 100%); }
             .cfill-actions { flex-direction: column; align-items: flex-start; }
             .cfill-submit { width: 100%; max-width: 320px; }
-            .cfill-field-error { position: static; margin-top: 0.25rem; white-space: normal; max-width: none; }
+            .cfill-field-error { position: static; margin-top: 0.25rem; max-width: none; }
             .cfill-select-menu { max-width: min(20rem, calc(100vw - 2.5rem)); }
         }
 
@@ -3691,7 +3736,7 @@ print(tm.get_topic_info()[[<span class="nb-str">"Count"</span>, <span class="nb-
                         <!-- honeypot: bots fill this, humans never see it -->
                         <input type="text" name="_gotcha" class="cfill-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                        <p class="cfill-sentence">
+                        <div class="cfill-sentence">
                             <span class="cfill-line">My name is
                                 <span class="cfill-field">
                                     <span class="cfill-grow" data-value="Your name" data-field="name">
@@ -3706,13 +3751,13 @@ print(tm.get_topic_info()[[<span class="nb-str">"Count"</span>, <span class="nb-
                                         <span class="cfill-select-value" id="cfill-topic-value">an AI agent</span>
                                         <span class="cfill-select-caret" aria-hidden="true">&#9662;</span>
                                     </button>
-                                    <ul class="cfill-select-menu" id="cfill-topic-menu" role="listbox" aria-label="Topic" tabindex="-1">
-                                        <li role="option" aria-selected="true" data-value="an AI agent" class="cfill-option" id="cfill-topic-opt-0"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">an AI agent</span></li>
-                                        <li role="option" aria-selected="false" data-value="a RAG system" class="cfill-option" id="cfill-topic-opt-1"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a RAG system</span></li>
-                                        <li role="option" aria-selected="false" data-value="an ML model" class="cfill-option" id="cfill-topic-opt-2"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">an ML model</span></li>
-                                        <li role="option" aria-selected="false" data-value="a data project" class="cfill-option" id="cfill-topic-opt-3"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a data project</span></li>
-                                        <li role="option" aria-selected="false" data-value="a job opportunity" class="cfill-option" id="cfill-topic-opt-4"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a job opportunity</span></li>
-                                    </ul>
+                                    <span class="cfill-select-menu" id="cfill-topic-menu" role="listbox" aria-label="Topic" tabindex="-1">
+                                        <span role="option" aria-selected="true" data-value="an AI agent" class="cfill-option" id="cfill-topic-opt-0"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">an AI agent</span></span>
+                                        <span role="option" aria-selected="false" data-value="a RAG system" class="cfill-option" id="cfill-topic-opt-1"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a RAG system</span></span>
+                                        <span role="option" aria-selected="false" data-value="an ML model" class="cfill-option" id="cfill-topic-opt-2"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">an ML model</span></span>
+                                        <span role="option" aria-selected="false" data-value="a data project" class="cfill-option" id="cfill-topic-opt-3"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a data project</span></span>
+                                        <span role="option" aria-selected="false" data-value="a job opportunity" class="cfill-option" id="cfill-topic-opt-4"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a job opportunity</span></span>
+                                    </span>
                                     <input type="hidden" name="topic" id="cfill-topic-input" value="an AI agent">
                                 </span>
                             </span>
@@ -3722,12 +3767,12 @@ print(tm.get_topic_info()[[<span class="nb-str">"Count"</span>, <span class="nb-
                                         <span class="cfill-select-value" id="cfill-stage-value">just an idea</span>
                                         <span class="cfill-select-caret" aria-hidden="true">&#9662;</span>
                                     </button>
-                                    <ul class="cfill-select-menu" id="cfill-stage-menu" role="listbox" aria-label="Project stage" tabindex="-1">
-                                        <li role="option" aria-selected="true" data-value="just an idea" class="cfill-option" id="cfill-stage-opt-0"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">just an idea</span></li>
-                                        <li role="option" aria-selected="false" data-value="a prototype" class="cfill-option" id="cfill-stage-opt-1"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a prototype</span></li>
-                                        <li role="option" aria-selected="false" data-value="already in production" class="cfill-option" id="cfill-stage-opt-2"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">already in production</span></li>
-                                        <li role="option" aria-selected="false" data-value="open for discussion" class="cfill-option" id="cfill-stage-opt-3"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">open for discussion</span></li>
-                                    </ul>
+                                    <span class="cfill-select-menu" id="cfill-stage-menu" role="listbox" aria-label="Project stage" tabindex="-1">
+                                        <span role="option" aria-selected="true" data-value="just an idea" class="cfill-option" id="cfill-stage-opt-0"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">just an idea</span></span>
+                                        <span role="option" aria-selected="false" data-value="a prototype" class="cfill-option" id="cfill-stage-opt-1"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a prototype</span></span>
+                                        <span role="option" aria-selected="false" data-value="already in production" class="cfill-option" id="cfill-stage-opt-2"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">already in production</span></span>
+                                        <span role="option" aria-selected="false" data-value="open for discussion" class="cfill-option" id="cfill-stage-opt-3"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">open for discussion</span></span>
+                                    </span>
                                     <input type="hidden" name="stage" id="cfill-stage-input" value="just an idea">
                                 </span>.
                             </span>
@@ -3747,7 +3792,7 @@ print(tm.get_topic_info()[[<span class="nb-str">"Count"</span>, <span class="nb-
                                     <span class="cfill-field-error" id="cfill-phone-error" role="status" aria-live="polite"></span>
                                 </span>.
                             </span>
-                        </p>
+                        </div>
 
                         <div class="cfill-actions">
                             <button type="submit" class="cfill-submit" id="cfill-submit">Send inquiry</button>
@@ -5379,6 +5424,7 @@ function initStatCounters() {
             const val = opt.getAttribute('data-value') || opt.textContent.trim();
             options.forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
             trigger.querySelector('.cfill-select-value').textContent = val;
+            trigger.setAttribute('aria-label', trigger.getAttribute('aria-label').split(':')[0] + ': ' + val);
             hidden.value = val;
             close(focusTrigger);
         }
