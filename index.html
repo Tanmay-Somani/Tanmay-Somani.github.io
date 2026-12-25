@@ -1974,72 +1974,325 @@
         .posts-loading { color: var(--text-muted); text-align: center; padding: 3rem; font-size: 0.88rem; grid-column: 1/-1; }
 
         /* ============================================================
-           CONTACT
+           CONTACT — "Fill in the sentence"
            ============================================================ */
-        .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: start; }
-        @media (max-width: 767px) { .contact-grid { grid-template-columns: 1fr; } }
-        .contact-info p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; }
-        .contact-social { display: flex; flex-direction: column; gap: 0.5rem; }
-        .social-link {
-            display: flex; align-items: center; gap: 0.7rem;
-            color: var(--text-secondary); font-size: 0.855rem; font-weight: 500;
-            padding: 0.55rem 0.85rem;
-            border: 1px solid var(--border);
-            background: var(--bg-card); transition: all 0.18s;
+        .cfill {
+            background: #FF9900;
+            color: #111111;
+            padding: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 5vw, 5.5rem);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            position: relative;
+            overflow: visible;
         }
-        .social-link:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-        .social-link i { width: 15px; text-align: center; }
-        [data-theme="tide"] .social-link {
-            border-color: rgba(201,128,78,0.20); color: var(--text-secondary);
-            font-family: 'JetBrains Mono', monospace;
+        .cfill-inner {
+            max-width: 1280px;
+            margin: 0 auto;
         }
-        [data-theme="tide"] .social-link:hover {
-            color: var(--copper); border-color: var(--copper);
-            background: rgba(201,128,78,0.06);
-            box-shadow: 0 0 10px rgba(201,128,78,0.15);
+        .cfill-heading {
+            font-size: clamp(2.8rem, 8.5vw, 7.5rem);
+            line-height: 0.92;
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            margin: 0 0 clamp(2.5rem, 5vw, 4.5rem);
+            color: #111111;
+            max-width: 980px;
         }
-        .contact-form { display: flex; flex-direction: column; gap: 0.85rem; }
-        .form-field { display: flex; flex-direction: column; gap: 0.35rem; }
-        .form-field label { font-size: 0.77rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
-        .form-field input, .form-field textarea {
-            background: var(--bg-card); border: 1px solid var(--border-strong);
-            color: var(--text-primary);
-            padding: 0.65rem 0.9rem; font-size: 0.875rem; font-family: inherit;
-            transition: border-color 0.2s, box-shadow 0.2s; resize: vertical;
+        .cfill-body {
+            display: grid;
+            grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+            gap: clamp(2rem, 5vw, 6rem);
+            align-items: start;
+        }
+        .cfill-left-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin: 0 0 0.6rem;
+            color: #1a1a1a;
+        }
+        .cfill-email-link {
+            font-size: 0.95rem;
+            color: #111111;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+            word-break: break-word;
+            transition: opacity 0.2s;
+        }
+        .cfill-email-link:hover { opacity: 0.7; }
+        .cfill-email-link:focus-visible,
+        .cfill-input:focus-visible,
+        .cfill-select-trigger:focus-visible,
+        .cfill-submit:focus-visible,
+        .cfill-checkbox input:focus-visible + .cfill-checkbox-box {
+            outline: 2px solid #111111;
+            outline-offset: 3px;
+        }
+
+        .cfill-sentence {
+            font-size: clamp(1.35rem, 2.8vw, 2.6rem);
+            line-height: 1.55;
+            font-weight: 400;
+            letter-spacing: -0.015em;
+            color: #111111;
+            margin: 0;
+        }
+
+        /* inline growing input */
+        .cfill-field {
+            display: inline-block;
+            position: relative;
+            vertical-align: baseline;
+        }
+        .cfill-grow {
+            display: inline-grid;
+            vertical-align: baseline;
+            position: relative;
+            min-width: 6ch;
+        }
+        .cfill-grow::after {
+            content: attr(data-value) ' ';
+            visibility: hidden;
+            white-space: pre;
+            font: inherit;
+            letter-spacing: inherit;
+            padding: 0 0.1em;
+            border-bottom: 2px solid transparent;
+            grid-area: 1 / 1;
+            min-width: inherit;
+        }
+        .cfill-input {
+            grid-area: 1 / 1;
+            width: 100%;
+            min-width: inherit;
+            font: inherit;
+            letter-spacing: inherit;
+            color: #111111;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(17,17,17,0.55);
+            padding: 0 0.1em 0.05em;
+            margin: 0;
+            outline: none;
             border-radius: 0;
+            -webkit-appearance: none;
+            appearance: none;
         }
-        .form-field input::placeholder, .form-field textarea::placeholder { color: var(--text-muted); }
-        .form-field input:focus, .form-field textarea:focus {
-            outline: none; border-color: var(--accent);
-            box-shadow: 0 0 0 2px var(--accent-glow);
+        .cfill-input::placeholder { color: rgba(17,17,17,0.35); }
+        .cfill-input:hover { border-bottom-color: #111111; }
+        .cfill-input:focus { border-bottom-color: #111111; }
+        .cfill-input.cfill-invalid { border-bottom-color: #b00020; }
+
+        /* field error (inline, below field) */
+        .cfill-field-error {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: calc(100% + 0.35em);
+            font-size: 0.72rem;
+            line-height: 1.3;
+            color: #7a0016;
+            font-weight: 500;
+            letter-spacing: 0;
+            white-space: nowrap;
+            max-width: 28ch;
+            white-space: normal;
         }
-        [data-theme="tide"] .form-field input,
-        [data-theme="tide"] .form-field textarea {
-            background: #0c303c; border-color: rgba(201,128,78,0.35);
-            color: var(--copper); font-family: 'JetBrains Mono', monospace;
-            caret-color: var(--copper);
+        .cfill-field-error:empty { display: none; }
+
+        /* dropdown */
+        .cfill-select {
+            display: inline-block;
+            position: relative;
+            vertical-align: baseline;
         }
-        [data-theme="tide"] .form-field input::placeholder,
-        [data-theme="tide"] .form-field textarea::placeholder { color: rgba(201,128,78,0.35); }
-        [data-theme="tide"] .form-field input:focus,
-        [data-theme="tide"] .form-field textarea:focus {
-            border-color: var(--copper);
-            box-shadow: 0 0 0 2px rgba(201,128,78,0.18), 0 0 12px rgba(201,128,78,0.12);
+        .cfill-select-trigger {
+            font: inherit;
+            color: #111111;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(17,17,17,0.55);
+            padding: 0 0.15em 0.05em;
+            margin: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.25em;
+            border-radius: 0;
+            -webkit-appearance: none;
+            appearance: none;
+            white-space: nowrap;
         }
-        #form-status {
-            padding: 0.65rem 0.9rem; font-size: 0.855rem; font-weight: 500; display: none;
-            border: 1px solid;
+        .cfill-select-trigger:hover { border-bottom-color: #111111; }
+        .cfill-select-trigger:focus { border-bottom-color: #111111; }
+        .cfill-select-caret {
+            font-size: 0.55em;
+            line-height: 1;
+            transform: translateY(-0.1em);
+            display: inline-block;
+            transition: transform 0.2s;
+            margin-left: 0.1em;
         }
-        #form-status.success { background: rgba(13,148,136,0.08); color: #0d9488; border-color: rgba(13,148,136,0.25); }
-        #form-status.error   { background: rgba(220,38,38,0.08); color: #dc2626; border-color: rgba(220,38,38,0.25); }
-        [data-theme="dark"] #form-status.success { color: #34d399; }
-        [data-theme="dark"] #form-status.error   { color: #f87171; }
-        [data-theme="tide"] #form-status.success { color: var(--copper); border-color: var(--copper); background: rgba(201,128,78,0.06); }
-        [data-theme="tide"] #form-status.error   { color: #ff4444; border-color: #ff4444; background: rgba(255,68,68,0.06); }
-        .form-note {
-            font-size: 0.78rem; color: var(--text-muted);
-            display: flex; align-items: center; gap: 0.35rem;
-            margin-top: -0.25rem;
+        .cfill-select.is-open .cfill-select-caret { transform: translateY(-0.1em) rotate(180deg); }
+
+        .cfill-select-menu {
+            position: absolute;
+            left: 0;
+            top: calc(100% + 0.6rem);
+            min-width: 100%;
+            width: max-content;
+            max-width: min(22rem, 86vw);
+            background: #FFF8F0;
+            color: #111111;
+            border-radius: 14px;
+            padding: 0.4rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06);
+            list-style: none;
+            margin: 0;
+            z-index: 30;
+            display: none;
+        }
+        .cfill-select.is-open .cfill-select-menu { display: block; }
+        .cfill-select-menu li { margin: 0; padding: 0; }
+        .cfill-option {
+            width: 100%;
+            text-align: left;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 1rem;
+            line-height: 1.35;
+            color: #111111;
+            background: transparent;
+            border: none;
+            padding: 0.7rem 0.85rem 0.7rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            display: block;
+        }
+        .cfill-option:hover,
+        .cfill-option.is-active {
+            background: #2F7DF6;
+            color: #ffffff;
+        }
+        .cfill-option:focus-visible {
+            outline: 2px solid #111111;
+            outline-offset: 2px;
+        }
+        .cfill-option-check {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.85em;
+            opacity: 0;
+        }
+        .cfill-option[aria-selected="true"] .cfill-option-check { opacity: 1; }
+
+        /* actions */
+        .cfill-actions {
+            margin-top: clamp(2rem, 4vw, 3.5rem);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem 2.25rem;
+            flex-wrap: wrap;
+        }
+        .cfill-submit {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #F2F2F2;
+            background: #111111;
+            border: 2px solid #111111;
+            padding: 1rem 2.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, transform 0.15s;
+            min-width: 180px;
+        }
+        .cfill-submit:hover {
+            background: transparent;
+            color: #111111;
+        }
+        .cfill-submit:active { transform: translateY(1px); }
+        .cfill-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .cfill-checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+            cursor: pointer;
+            position: relative;
+        }
+        .cfill-checkbox input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+        }
+        .cfill-checkbox-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #111111;
+            border-radius: 4px;
+            background: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 20px;
+            transition: background 0.15s;
+        }
+        .cfill-checkbox-box::after {
+            content: "";
+            width: 10px;
+            height: 6px;
+            border-left: 2px solid #FF9900;
+            border-bottom: 2px solid #FF9900;
+            transform: rotate(-45deg) scale(0);
+            margin-top: -2px;
+            transition: transform 0.12s ease;
+        }
+        .cfill-checkbox input:checked + .cfill-checkbox-box { background: #111111; }
+        .cfill-checkbox input:checked + .cfill-checkbox-box::after { transform: rotate(-45deg) scale(1); }
+
+        .cfill-status {
+            margin-top: 1.25rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            min-height: 1.5em;
+            color: #111111;
+            font-weight: 500;
+        }
+        .cfill-status.is-error { color: #7a0016; }
+        .cfill-status.is-success { color: #113d18; }
+
+        .cfill-honeypot {
+            position: absolute !important;
+            left: -9999px !important;
+            top: auto !important;
+            width: 1px; height: 1px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @media (max-width: 900px) {
+            .cfill-body { grid-template-columns: 1fr; gap: 2rem; }
+            .cfill-left { margin-bottom: 0.25rem; }
+        }
+        @media (max-width: 640px) {
+            .cfill { padding: 3rem 1.25rem; }
+            .cfill-heading { font-size: clamp(2.4rem, 11vw, 4rem); margin-bottom: 2rem; }
+            .cfill-sentence { font-size: 1.35rem; line-height: 1.75; }
+            .cfill-grow { min-width: 8ch; max-width: 100%; }
+            .cfill-grow[data-field="name"] { min-width: 10ch; width: min(14ch, 100%); }
+            .cfill-grow[data-field="email"] { min-width: 14ch; width: min(100%, 22ch); }
+            .cfill-grow[data-field="phone"] { min-width: 10ch; width: min(14ch, 100%); }
+            .cfill-actions { flex-direction: column; align-items: flex-start; }
+            .cfill-submit { width: 100%; max-width: 320px; }
+            .cfill-field-error { position: static; margin-top: 0.25rem; white-space: normal; max-width: none; }
+            .cfill-select-menu { max-width: min(20rem, calc(100vw - 2.5rem)); }
         }
 
         /* ============================================================
@@ -2226,7 +2479,7 @@
             .post-card       { padding: 1rem; }
 
             /* Contact — tighter gap */
-            .contact-grid    { gap: 1.5rem; }
+            .cfill { padding: 3rem 1.25rem; }
 
             /* Footer — reduced padding */
             footer           { padding: 1.5rem 1rem; }
@@ -2973,74 +3226,7 @@
         }
 
         /* ── contact: underlined fields, rule-separated socials ── */
-        [data-theme="paper"] .contact-grid {
-            grid-template-columns: minmax(0,1fr) minmax(0,1.4fr);
-            gap: clamp(40px,6vw,96px);
-        }
-        [data-theme="paper"] .contact-info p { font-size: .95rem; line-height: 1.7; }
-        [data-theme="paper"] .contact-social { gap: 0; border-top: 1px solid var(--border); }
-        [data-theme="paper"] .social-link {
-            padding: 12px 0;
-            border: 0;
-            border-bottom: 1px solid var(--border);
-            background: transparent;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .64rem;
-            font-weight: 400;
-            letter-spacing: .05em;
-            text-transform: uppercase;
-        }
-        [data-theme="paper"] .social-link:hover {
-            border-color: var(--accent);
-            background: transparent;
-            color: var(--accent);
-        }
-        [data-theme="paper"] .contact-form { gap: 1.1rem; }
-        [data-theme="paper"] .form-field label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .58rem;
-            font-weight: 400;
-            letter-spacing: .06em;
-            color: var(--text-muted);
-        }
-        [data-theme="paper"] .form-field input,
-        [data-theme="paper"] .form-field textarea {
-            padding: 10px 0;
-            border: 0;
-            border-bottom: 1px solid var(--border-strong);
-            background: transparent;
-            color: var(--text-primary);
-            font-family: 'Inter', system-ui, sans-serif;
-            font-size: .95rem;
-        }
-        [data-theme="paper"] .form-field input:focus,
-        [data-theme="paper"] .form-field textarea:focus {
-            border-bottom-color: var(--accent);
-            box-shadow: none;
-        }
-        [data-theme="paper"] .contact-form .btn-primary-custom {
-            padding: 12px 26px;
-            border-radius: 999px;
-            background: var(--text-primary);
-            border-color: var(--text-primary);
-            color: var(--bg-primary);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .64rem;
-            font-weight: 400;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-        }
-        [data-theme="paper"] .contact-form .btn-primary-custom:hover {
-            background: transparent;
-            color: var(--text-primary);
-            transform: none;
-            box-shadow: none;
-        }
-        [data-theme="paper"] .form-note {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .6rem;
-            letter-spacing: .03em;
-        }
+        /* contact: fill-in-the-sentence block keeps its own orange identity */
 
         /* ── footer: big iris wordmark, mono fine print ── */
         [data-theme="paper"] footer {
@@ -3208,7 +3394,7 @@
             [data-theme="paper"] .pipe-stage:nth-child(odd) { border-right: 0; }
             [data-theme="paper"] .posts-row { grid-template-columns: 1fr; }
             [data-theme="paper"] .post-card { border-right: 0; }
-            [data-theme="paper"] .contact-grid { grid-template-columns: 1fr; }
+            [data-theme="paper"] .cfill-body { grid-template-columns: 1fr; }
             [data-theme="paper"] footer { padding: 56px 20px 24px; }
             [data-theme="paper"] .footer-copyright { flex-direction: column; }
             /* Tooltips are hover-only and unusable on touch; hiding them here also
@@ -3489,61 +3675,92 @@ print(tm.get_topic_info()[[<span class="nb-str">"Count"</span>, <span class="nb-
         </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section section-alt" aria-labelledby="contact-heading">
-        <div class="section-inner">
-            <div class="section-header fade-in">
-                <p class="section-label" aria-hidden="true">Get in Touch</p>
-                <h2 id="contact-heading" class="section-title">Contact Me</h2>
-                <p class="section-subtitle">Have a project idea or want to collaborate?</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info fade-in">
-                    <h3 class="visually-hidden">Ways to reach me</h3>
-                    <p>Whether you have a project idea, a question, or just want to say hello — drop me a message and I'll get back to you within 24 hours.</p>
-                    <nav class="contact-social" aria-label="Social media and contact links">
-                        <a href="https://github.com/Tanmay-Somani" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/tcode/" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-                        </a>
-                        <a href="https://medium.com/@tanmaysomani2003" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <i class="fab fa-medium" aria-hidden="true"></i> Medium
-                        </a>
-                        <a href="https://x.com/TSVA0" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <i class="fab fa-x-twitter" aria-hidden="true"></i> X (Twitter)
-                        </a>
-                        <a href="mailto:tanmaysomani2003@gmail.com" class="social-link">
-                            <i class="fas fa-envelope" aria-hidden="true"></i> tanmaysomani2003@gmail.com
-                        </a>
-                    </nav>
+﻿    <!-- CONTACT -->
+    <section id="contact" class="cfill" aria-labelledby="contact-heading">
+        <div class="cfill-inner">
+            <h2 id="contact-heading" class="cfill-heading">Let&rsquo;s build something.</h2>
+
+            <div class="cfill-body">
+                <div class="cfill-left">
+                    <p class="cfill-left-label">Or write to me directly</p>
+                    <a class="cfill-email-link" href="mailto:tanmaysomani2003@gmail.com">tanmaysomani2003@gmail.com</a>
                 </div>
 
-                <form class="contact-form fade-in" id="contact-form"
-                      action="https://formspree.io/f/xeoqjbpk" method="POST"
-                      aria-label="Contact form">
-                    <!-- honeypot: bots fill this, humans never see it -->
-                    <input type="text" name="_gotcha" class="visually-hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <div class="form-field">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="Jane Smith" required autocomplete="name">
-                    </div>
-                    <div class="form-field">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="_replyto" placeholder="jane@example.com" required autocomplete="email">
-                    </div>
-                    <div class="form-field">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-                    </div>
-                    <div id="form-status" role="alert" aria-live="polite"></div>
-                    <button type="submit" class="btn-primary-custom" id="contact-submit"
-                            data-tip="Sends the message straight to my inbox" style="align-self:flex-start;">
-                        Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                    </button>
-                    <p class="form-note"><i class="fas fa-clock" aria-hidden="true"></i> Replies within 24 hours — usually sooner.</p>
-                </form>
+                <div class="cfill-right">
+                    <form id="cfill-form" action="https://formspree.io/f/xeoqjbpk" method="POST" novalidate>
+                        <!-- honeypot: bots fill this, humans never see it -->
+                        <input type="text" name="_gotcha" class="cfill-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                        <p class="cfill-sentence">
+                            <span class="cfill-line">My name is
+                                <span class="cfill-field">
+                                    <span class="cfill-grow" data-value="Your name" data-field="name">
+                                        <input class="cfill-input" id="cfill-name" name="name" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name" required aria-required="true" aria-describedby="cfill-name-error">
+                                    </span>
+                                    <span class="cfill-field-error" id="cfill-name-error" role="status" aria-live="polite"></span>
+                                </span>
+                            </span>
+                            <span class="cfill-line"> and I&rsquo;d like to talk about
+                                <span class="cfill-select" id="cfill-topic-wrap">
+                                    <button type="button" class="cfill-select-trigger" id="cfill-topic-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Topic" aria-controls="cfill-topic-menu">
+                                        <span class="cfill-select-value" id="cfill-topic-value">an AI agent</span>
+                                        <span class="cfill-select-caret" aria-hidden="true">&#9662;</span>
+                                    </button>
+                                    <ul class="cfill-select-menu" id="cfill-topic-menu" role="listbox" aria-label="Topic" tabindex="-1">
+                                        <li role="option" aria-selected="true" data-value="an AI agent" class="cfill-option" id="cfill-topic-opt-0"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">an AI agent</span></li>
+                                        <li role="option" aria-selected="false" data-value="a RAG system" class="cfill-option" id="cfill-topic-opt-1"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a RAG system</span></li>
+                                        <li role="option" aria-selected="false" data-value="an ML model" class="cfill-option" id="cfill-topic-opt-2"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">an ML model</span></li>
+                                        <li role="option" aria-selected="false" data-value="a data project" class="cfill-option" id="cfill-topic-opt-3"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a data project</span></li>
+                                        <li role="option" aria-selected="false" data-value="a job opportunity" class="cfill-option" id="cfill-topic-opt-4"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a job opportunity</span></li>
+                                    </ul>
+                                    <input type="hidden" name="topic" id="cfill-topic-input" value="an AI agent">
+                                </span>
+                            </span>
+                            <span class="cfill-line"> that is
+                                <span class="cfill-select" id="cfill-stage-wrap">
+                                    <button type="button" class="cfill-select-trigger" id="cfill-stage-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Project stage" aria-controls="cfill-stage-menu">
+                                        <span class="cfill-select-value" id="cfill-stage-value">just an idea</span>
+                                        <span class="cfill-select-caret" aria-hidden="true">&#9662;</span>
+                                    </button>
+                                    <ul class="cfill-select-menu" id="cfill-stage-menu" role="listbox" aria-label="Project stage" tabindex="-1">
+                                        <li role="option" aria-selected="true" data-value="just an idea" class="cfill-option" id="cfill-stage-opt-0"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">just an idea</span></li>
+                                        <li role="option" aria-selected="false" data-value="a prototype" class="cfill-option" id="cfill-stage-opt-1"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">a prototype</span></li>
+                                        <li role="option" aria-selected="false" data-value="already in production" class="cfill-option" id="cfill-stage-opt-2"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">already in production</span></li>
+                                        <li role="option" aria-selected="false" data-value="open for discussion" class="cfill-option" id="cfill-stage-opt-3"><span class="cfill-option-check" aria-hidden="true">&#10003;</span><span class="cfill-option-text">open for discussion</span></li>
+                                    </ul>
+                                    <input type="hidden" name="stage" id="cfill-stage-input" value="just an idea">
+                                </span>.
+                            </span>
+                            <span class="cfill-line"> Reach me at
+                                <span class="cfill-field">
+                                    <span class="cfill-grow" data-value="email address" data-field="email">
+                                        <input class="cfill-input" id="cfill-email" name="_replyto" type="email" placeholder="email address" aria-label="Your email address" autocomplete="email" inputmode="email" aria-describedby="cfill-email-error">
+                                    </span>
+                                    <span class="cfill-field-error" id="cfill-email-error" role="status" aria-live="polite"></span>
+                                </span>
+                            </span>
+                            <span class="cfill-line"> or
+                                <span class="cfill-field">
+                                    <span class="cfill-grow" data-value="phone" data-field="phone">
+                                        <input class="cfill-input" id="cfill-phone" name="phone" type="tel" placeholder="phone" aria-label="Your phone number" autocomplete="tel" inputmode="tel" aria-describedby="cfill-phone-error">
+                                    </span>
+                                    <span class="cfill-field-error" id="cfill-phone-error" role="status" aria-live="polite"></span>
+                                </span>.
+                            </span>
+                        </p>
+
+                        <div class="cfill-actions">
+                            <button type="submit" class="cfill-submit" id="cfill-submit">Send inquiry</button>
+                            <label class="cfill-checkbox">
+                                <input type="checkbox" id="cfill-consent" name="consent" value="yes">
+                                <span class="cfill-checkbox-box" aria-hidden="true"></span>
+                                <span class="cfill-checkbox-text">Yes, please contact me.</span>
+                            </label>
+                        </div>
+
+                        <p class="cfill-status" id="cfill-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
@@ -5029,65 +5246,286 @@ function initStatCounters() {
     nums.forEach(el => obs.observe(el));
 }
 
-/* ── CONTACT FORM ────────────────────────────────── */
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-contactForm.addEventListener('input', () => {
-    if (formStatus.style.display === 'block') formStatus.style.display = 'none';
-});
-// Native validation is back (novalidate removed). The browser blocks bad
-// submissions itself; this mirrors its bubbles into the #form-status region
-// so screen reader users also hear what went wrong.
-contactForm.addEventListener('invalid', (e) => {
-    e.target.setAttribute('aria-invalid', 'true');
-    // Deferred so every invalid event has fired before we summarize.
-    setTimeout(() => {
-        const bad = contactForm.querySelectorAll(':invalid');
-        const first = bad[0];
-        if (!first) return;
-        const label = first.labels && first.labels[0]
-            ? first.labels[0].textContent.trim()
-            : (first.name || 'this field');
-        formStatus.className = 'error';
-        formStatus.textContent = `Please complete the highlighted field${bad.length > 1 ? 's' : ''} — starting with "${label}".`;
-        formStatus.style.display = 'block';
-    }, 0);
-}, true);
-// Clear the flag as soon as a field becomes valid again.
-contactForm.addEventListener('input', (e) => {
-    if (!e.target.matches(':invalid')) e.target.removeAttribute('aria-invalid');
-});
-contactForm.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    // honeypot tripped: silently "succeed" so bots don't retry
-    if (this.elements['_gotcha'] && this.elements['_gotcha'].value) {
-        this.reset();
-        return;
+/* -- CONTACT FORM (fill-in-the-sentence) ------------------- */
+(function () {
+    const form = document.getElementById('cfill-form');
+    if (!form) return;
+
+    const nameInput = document.getElementById('cfill-name');
+    const emailInput = document.getElementById('cfill-email');
+    const phoneInput = document.getElementById('cfill-phone');
+    const statusEl = document.getElementById('cfill-status');
+    const submitBtn = document.getElementById('cfill-submit');
+
+    const nameErr = document.getElementById('cfill-name-error');
+    const emailErr = document.getElementById('cfill-email-error');
+    const phoneErr = document.getElementById('cfill-phone-error');
+
+    function syncGrow(input) {
+        const wrap = input.closest('.cfill-grow');
+        if (!wrap) return;
+        const val = input.value.trim();
+        wrap.setAttribute('data-value', val || input.placeholder || '');
     }
-    const btn    = document.getElementById('contact-submit');
-    const status = formStatus;
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Sending...';
-    try {
-        const res = await fetch(this.action, {
-            method:'POST', body: new FormData(this),
-            headers:{'Accept':'application/json'}
+
+    [nameInput, emailInput, phoneInput].forEach((input) => {
+        if (!input) return;
+        syncGrow(input);
+        input.addEventListener('input', () => {
+            syncGrow(input);
+            clearErrorsFor(input);
+            setStatus('', '');
         });
-        if (res.ok) {
-            status.className = 'success';
-            status.textContent = "Message sent! I'll get back to you within 24 hours.";
-            this.reset();
-            track('contact_form_submit', { status: 'success' });
-        } else throw new Error();
-    } catch {
-        status.className = 'error';
-        status.textContent = 'Something went wrong. Please email me directly.';
-        track('contact_form_submit', { status: 'error' });
+    });
+
+    function setStatus(msg, kind) {
+        statusEl.textContent = msg;
+        statusEl.className = 'cfill-status' + (kind ? ' is-' + kind : '');
     }
-    status.style.display = 'block';
-    btn.disabled = false;
-    btn.innerHTML = 'Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i>';
-});
+
+    function clearErrorsFor(input) {
+        input.classList.remove('cfill-invalid');
+        input.removeAttribute('aria-invalid');
+        if (input === nameInput) nameErr.textContent = '';
+        if (input === emailInput) { emailErr.textContent = ''; phoneErr.textContent = ''; phoneInput.classList.remove('cfill-invalid'); phoneInput.removeAttribute('aria-invalid'); }
+        if (input === phoneInput) { phoneErr.textContent = ''; emailErr.textContent = ''; emailInput.classList.remove('cfill-invalid'); emailInput.removeAttribute('aria-invalid'); }
+    }
+
+    function showFieldError(input, errEl, msg) {
+        input.classList.add('cfill-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        errEl.textContent = msg;
+    }
+
+    function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function validate() {
+        let ok = true;
+        let firstBad = null;
+
+        nameErr.textContent = '';
+        emailErr.textContent = '';
+        phoneErr.textContent = '';
+        [nameInput, emailInput, phoneInput].forEach((i) => { i.classList.remove('cfill-invalid'); i.removeAttribute('aria-invalid'); });
+
+        const nameVal = nameInput.value.trim();
+        const emailVal = emailInput.value.trim();
+        const phoneVal = phoneInput.value.trim();
+
+        if (!nameVal) {
+            showFieldError(nameInput, nameErr, 'Please enter your name.');
+            ok = false; firstBad = firstBad || nameInput;
+        }
+
+        if (!emailVal && !phoneVal) {
+            showFieldError(emailInput, emailErr, 'Add an email or a phone number.');
+            showFieldError(phoneInput, phoneErr, 'Add an email or a phone number.');
+            ok = false; firstBad = firstBad || emailInput;
+        } else if (emailVal && !isValidEmail(emailVal)) {
+            showFieldError(emailInput, emailErr, 'Please enter a valid email address.');
+            ok = false; firstBad = firstBad || emailInput;
+        }
+
+        return { ok, firstBad };
+    }
+
+    /* ---- Custom dropdowns ---- */
+    function setupDropdown(wrapId, triggerId, menuId, hiddenInputId) {
+        const wrap = document.getElementById(wrapId);
+        const trigger = document.getElementById(triggerId);
+        const menu = document.getElementById(menuId);
+        const hidden = document.getElementById(hiddenInputId);
+        if (!wrap || !trigger || !menu || !hidden) return;
+
+        const options = Array.from(menu.querySelectorAll('[role="option"]'));
+
+        function open() {
+            document.querySelectorAll('.cfill-select.is-open').forEach((el) => {
+                if (el !== wrap) closeDropdown(el);
+            });
+            wrap.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            const selected = menu.querySelector('[aria-selected="true"]') || options[0];
+            focusOption(selected);
+        }
+
+        function close(focusTrigger) {
+            wrap.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+            options.forEach((o) => o.classList.remove('is-active'));
+            if (focusTrigger) trigger.focus();
+        }
+
+        function closeDropdown(el) {
+            const t = el.querySelector('.cfill-select-trigger');
+            const m = el.querySelector('.cfill-select-menu');
+            el.classList.remove('is-open');
+            if (t) t.setAttribute('aria-expanded', 'false');
+            if (m) m.querySelectorAll('[role="option"]').forEach((o) => o.classList.remove('is-active'));
+        }
+
+        function focusOption(opt) {
+            options.forEach((o) => o.classList.remove('is-active'));
+            if (opt) {
+                opt.classList.add('is-active');
+                opt.scrollIntoView({ block: 'nearest' });
+                opt.focus();
+            }
+        }
+
+        function selectOption(opt, focusTrigger) {
+            const val = opt.getAttribute('data-value') || opt.textContent.trim();
+            options.forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+            trigger.querySelector('.cfill-select-value').textContent = val;
+            hidden.value = val;
+            close(focusTrigger);
+        }
+
+        options.forEach((opt) => {
+            opt.setAttribute('tabindex', '-1');
+            opt.addEventListener('click', (e) => {
+                e.preventDefault();
+                selectOption(opt, true);
+            });
+            opt.addEventListener('mouseenter', () => {
+                options.forEach((o) => o.classList.remove('is-active'));
+                opt.classList.add('is-active');
+            });
+        });
+
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (wrap.classList.contains('is-open')) close(true);
+            else open();
+        });
+
+        trigger.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                open();
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (wrap.classList.contains('is-open')) close(true);
+                else open();
+            } else if (e.key === 'Escape') {
+                close(true);
+            }
+        });
+
+        menu.addEventListener('keydown', (e) => {
+            const current = document.activeElement;
+            const idx = options.indexOf(current);
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const next = options[Math.min(options.length - 1, idx + 1)] || options[0];
+                focusOption(next);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prev = options[Math.max(0, idx - 1)] || options[options.length - 1];
+                focusOption(prev);
+            } else if (e.key === 'Home') {
+                e.preventDefault(); focusOption(options[0]);
+            } else if (e.key === 'End') {
+                e.preventDefault(); focusOption(options[options.length - 1]);
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (current && current.getAttribute('role') === 'option') selectOption(current, true);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                close(true);
+            } else if (e.key === 'Tab') {
+                close(false);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!wrap.contains(e.target)) close(false);
+        });
+
+        wrap.addEventListener('focusout', () => {
+            requestAnimationFrame(() => {
+                if (!wrap.contains(document.activeElement)) close(false);
+            });
+        });
+    }
+
+    setupDropdown('cfill-topic-wrap', 'cfill-topic-trigger', 'cfill-topic-menu', 'cfill-topic-input');
+    setupDropdown('cfill-stage-wrap', 'cfill-stage-trigger', 'cfill-stage-menu', 'cfill-stage-input');
+
+    /* ---- Submit ---- */
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        setStatus('', '');
+
+        const gotcha = form.querySelector('[name="_gotcha"]');
+        if (gotcha && gotcha.value) {
+            form.reset();
+            [nameInput, emailInput, phoneInput].forEach(syncGrow);
+            return;
+        }
+
+        const { ok, firstBad } = validate();
+        if (!ok) {
+            setStatus('Please fix the highlighted fields before sending.', 'error');
+            if (firstBad) firstBad.focus();
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+            const formData = new FormData(form);
+            const nameVal = nameInput.value.trim();
+            const topicVal = document.getElementById('cfill-topic-input').value;
+            const stageVal = document.getElementById('cfill-stage-input').value;
+            const emailVal = emailInput.value.trim();
+            const phoneVal = phoneInput.value.trim();
+            const consent = document.getElementById('cfill-consent').checked ? 'Yes' : 'No';
+            const summary = 'Name: ' + nameVal + '\nTopic: ' + topicVal + '\nStage: ' + stageVal + '\nEmail: ' + (emailVal || '(not provided)') + '\nPhone: ' + (phoneVal || '(not provided)') + '\nConsent to contact: ' + consent;
+            formData.set('message', summary);
+            formData.set('_subject', 'Portfolio inquiry: ' + topicVal + ' (' + stageVal + ')');
+
+            const res = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (res.ok) {
+                setStatus('Thanks - your inquiry was sent. I\'ll get back to you soon.', 'success');
+                form.reset();
+                document.getElementById('cfill-topic-input').value = 'an AI agent';
+                document.getElementById('cfill-topic-value').textContent = 'an AI agent';
+                document.getElementById('cfill-stage-input').value = 'just an idea';
+                document.getElementById('cfill-stage-value').textContent = 'just an idea';
+                document.querySelectorAll('#cfill-topic-menu [role="option"]').forEach((o, i) => o.setAttribute('aria-selected', i === 0 ? 'true' : 'false'));
+                document.querySelectorAll('#cfill-stage-menu [role="option"]').forEach((o, i) => o.setAttribute('aria-selected', i === 0 ? 'true' : 'false'));
+                [nameInput, emailInput, phoneInput].forEach((i) => { i.classList.remove('cfill-invalid'); i.removeAttribute('aria-invalid'); syncGrow(i); });
+                nameErr.textContent = ''; emailErr.textContent = ''; phoneErr.textContent = '';
+                if (typeof track === 'function') track('contact_form_submit', { status: 'success', source: 'fill_sentence' });
+            } else {
+                let msg = 'Something went wrong. Please try again or email me directly.';
+                try {
+                    const data = await res.json();
+                    if (data && data.errors && data.errors.length) {
+                        msg = data.errors.map((err) => err.message).join(' ');
+                    }
+                } catch (_) { /* ignore parse errors */ }
+                setStatus(msg, 'error');
+                if (typeof track === 'function') track('contact_form_submit', { status: 'error', source: 'fill_sentence' });
+            }
+        } catch (err) {
+            setStatus('Network error. Please check your connection or email me directly.', 'error');
+            if (typeof track === 'function') track('contact_form_submit', { status: 'error', source: 'fill_sentence' });
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send inquiry';
+        }
+    });
+})();
 
 /* ── ANALYTICS CONSENT ───────────────────────────── */
 const cookieBanner = document.getElementById('cookie-banner');
